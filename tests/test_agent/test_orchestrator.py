@@ -174,6 +174,9 @@ async def test_switch_channel_does_not_click_wrong_channel(orchestrator, window)
         click.assert_not_called()
         await orchestrator._switch_channel("#general", window)
         click.assert_called_once()
+
+
+@pytest.mark.asyncio
 async def test_send_reply_dry_run_does_not_type(orchestrator, window):
     orchestrator.config.app.dry_run = True
     with (
